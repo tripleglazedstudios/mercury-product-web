@@ -71,7 +71,7 @@
                 <a class="award" href="#reviews">
                     <span><small>App Store</small> Editors’ Choice</span>
                 </a>
-                <a class="award" href="https://www.macstories.net/stories/macstories-selects-2023-recognizing-the-best-apps-of-the-year/#best-design" aria-label="MacStories Selects 2023, Best Design">
+                <a class="award macstories" href="https://www.macstories.net/stories/macstories-selects-2023-recognizing-the-best-apps-of-the-year/#best-design" aria-label="MacStories Selects 2023, Best Design">
                     <span><small>MacStories</small> Best Design</span>
                 </a>
             </div>
@@ -225,6 +225,33 @@
                     toggle.focus();
                 }
             });
+
+            // Slide the forecast pill to the selected option.
+            const choices = document.querySelector('.choices');
+            function movePill() {
+                const option = choices.querySelector(':checked').parentElement;
+                if (!option.offsetWidth) return;
+                const left = option.getBoundingClientRect().left - choices.getBoundingClientRect().left - choices.clientLeft;
+                choices.style.setProperty('--pill-x', `${left}px`);
+                choices.style.setProperty('--pill-width', `${option.offsetWidth}px`);
+                choices.classList.add('sliding');
+            }
+            choices.addEventListener('change', movePill);
+            window.addEventListener('pageshow', movePill);
+            if ('ResizeObserver' in window) new ResizeObserver(movePill).observe(choices);
+
+            // Drop in the rain alert once, when most of its card is above the bottom 30% of the screen.
+            const alerts = document.querySelector('.alerts');
+            const alertImage = alerts.querySelector('img');
+            if ('IntersectionObserver' in window) {
+                alerts.classList.add('waiting');
+                new IntersectionObserver(async (entries, observer) => {
+                    if (!entries.some(entry => entry.isIntersecting)) return;
+                    observer.disconnect();
+                    await alertImage.decode().catch(() => {});
+                    alerts.classList.replace('waiting', 'arrived');
+                }, { rootMargin: '0px 0px -30%', threshold: 0.6 }).observe(alerts);
+            }
         </script>
     </body>
 </html>
