@@ -148,12 +148,17 @@ nav a:hover, footer a:hover, .reviews a:hover cite {
 .hero, .download {
   text-align: center;
   color: white;
-  background: #0a347e url("img/home/sky.webp") center / 100% 100% no-repeat;
+  background: #0a347e center / 100% 100% no-repeat;
 }
 
 .hero {
+  /* Smooth the compressed blue sky and fade into the original clouds. */
+  --hero-sky:
+    linear-gradient(#022e7d, #043c96 12%, #0945a3 18%, rgb(18 79 177 / 80%) 24%, rgb(40 101 204 / 0%) 36%),
+    url("img/home/sky.webp");
   position: relative;
   overflow: hidden;
+  background-image: var(--hero-sky);
   padding-top: calc(env(safe-area-inset-top) + clamp(6.35rem, 12.25svh, 9.5rem));
 }
 
@@ -436,6 +441,17 @@ h1 span, h2 span {
   border-radius: 7%;
   box-shadow: 0 0 0 1px var(--mw-border), 0 1.75rem 3rem #03071966, 0 0 7rem #4263ed55;
   animation: rise 400ms ease-out;
+}
+
+.forecast-charts .hourly {
+  border-radius: 8.5%;
+}
+
+.forecast-charts .details {
+  /* Extend the narrow top inset and follow the two panels' different corner radii. */
+  padding-top: 1.45%;
+  background: linear-gradient(90deg, #70198d, #56188d, #4f1888, #55187c, #691a7b);
+  border-radius: 14% 14% 9.5% 9.5% / 11% 11% 7.5% 7.5%;
 }
 
 .daily, .details,
@@ -853,7 +869,7 @@ footer a {
   }
 
   .hero {
-    background-image: linear-gradient(transparent 20%, rgb(8 42 112 / 30%) 45%, transparent 62%), url("img/home/sky.webp");
+    background-image: linear-gradient(transparent 20%, rgb(8 42 112 / 30%) 45%, transparent 62%), var(--hero-sky);
   }
 
   h1 {
