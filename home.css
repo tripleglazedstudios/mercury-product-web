@@ -776,7 +776,7 @@ footer a {
   }
 
   .hero {
-    padding-top: calc(env(safe-area-inset-top) + clamp(6.6rem, 13svh, 8rem));
+    padding-top: calc(env(safe-area-inset-top) + clamp(5.5rem, 12svh, 8rem));
   }
 
   h1 {
@@ -785,25 +785,26 @@ footer a {
   }
 
   .hero p {
-    margin-top: 1rem;
+    margin-top: 0.875rem;
     font-size: 1.2rem;
   }
 
   .hero .store-badge {
-    width: 10.25rem;
-    margin-top: 1.35rem;
+    width: clamp(9rem, 24svh, 10.25rem);
+    margin-top: 1.125rem;
   }
 
+  /* Leave room for the awards under the phones on shorter screens. */
   .phones {
-    width: 78%;
-    min-width: min(136%, 42rem);
-    max-width: 112svh;
+    width: 91%;
+    min-width: 0;
+    max-width: clamp(24rem, 100svh - 14rem, 42rem);
     aspect-ratio: 1.75;
-    margin-top: 2rem;
+    margin-top: clamp(1.25rem, 3.5svh, 2rem);
   }
 
   .hero-awards {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
 
   .forecast {
@@ -833,8 +834,8 @@ footer a {
   .menu-toggle:not([hidden]) {
     display: grid;
     place-items: center;
-    width: 2.65rem;
-    height: 2.65rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     order: 1;
   }
@@ -874,7 +875,7 @@ footer a {
 
   h1 {
     width: min(95%, 10em);
-    font-size: clamp(2rem, 10.2vw, 4.25rem);
+    font-size: clamp(2rem, min(10.2vw, 7.2svh), 3.75rem);
     margin-inline: auto;
   }
 
@@ -886,7 +887,7 @@ footer a {
     display: block;
   }
 
-  .forecast, .journey, .quotes {
+  .forecast, .quotes {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 2rem;
@@ -902,16 +903,8 @@ footer a {
     aspect-ratio: 1;
   }
 
-  .journey {
-    gap: var(--gap);
-  }
-
-  .journey article {
-    padding-inline: 7%;
-  }
-
-  .journey img {
-    width: min(98%, 21rem);
+  .choices label {
+    min-height: 2.75rem;
   }
 
   .insight-grid {
@@ -922,11 +915,15 @@ footer a {
     grid-column: auto;
   }
 
+  .radar p {
+    max-width: none;
+  }
+
   .radar img {
     width: 100%;
     height: 74%;
     top: auto;
-    mask-image: linear-gradient(transparent, black 55%);
+    mask-image: linear-gradient(transparent 23%, black 56%);
   }
 
   .gallery {
@@ -988,12 +985,28 @@ footer a {
   .hero-awards small {
     font-size: max(0.65rem, 0.75em);
   }
+
+  .journey {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .journey article {
+    padding-inline: 7%;
+  }
+
+  .journey img {
+    width: min(98%, 21rem);
+  }
 }
 
 @media (max-width: 37.5rem) {
-  .hero {
-    background-size: 110% 100%;
-    background-position: center top;
+  h2 {
+    font-size: clamp(1.875rem, 9.25vw, 2.5rem);
+  }
+
+  .section {
+    padding-block: clamp(2.5rem, 11vw, 3.5rem);
   }
 
   .hero p, .download p {
@@ -1002,11 +1015,15 @@ footer a {
   }
 
   .phones {
-    aspect-ratio: 1.65;
+    width: 96%;
+    max-width: clamp(18.5rem, 100svh - 17rem, 36rem);
+    aspect-ratio: 1.55;
   }
 
-  .rain { left: 4%; }
-  .home-screen { right: 4%; }
+  .phones .sunshine {
+    left: 30.5%;
+    width: 39%;
+  }
 
   .insight-grid {
     grid-template-columns: 1fr;
@@ -1029,9 +1046,18 @@ footer a {
   }
 }
 
-@media (max-width: 30rem) {
-  .hero {
-    background-size: 110% 91%;
+@media (max-width: 50rem) and (max-height: 39rem) {
+  .hero p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .hero .store-badge {
+    margin-top: 1rem;
+  }
+
+  .hero-awards {
+    margin-top: 0.5rem;
   }
 }
 
@@ -1043,5 +1069,19 @@ footer a {
 
   footer nav {
     column-gap: 0.75rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .hero-awards {
+    column-gap: 1.5vw;
+  }
+
+  .hero-awards .award {
+    gap: 0.1em;
+  }
+
+  .hero-awards .award::before, .hero-awards .award::after {
+    width: 0.75em;
   }
 }
