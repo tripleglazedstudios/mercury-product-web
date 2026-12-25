@@ -406,7 +406,6 @@ h1 span, h2 span {
 }
 
 .choices {
-  position: relative;
   display: inline-flex;
   gap: 0.25rem;
   padding: 0.3rem;
@@ -414,19 +413,6 @@ h1 span, h2 span {
   border-radius: 2rem;
   background: #191d30;
   border: 1px solid var(--mw-border);
-}
-
-/* The script measures the selected option and slides this pill to it. */
-.choices.sliding::before {
-  content: "";
-  position: absolute;
-  top: 0.3rem;
-  bottom: 0.3rem;
-  left: 0;
-  width: var(--pill-width);
-  translate: var(--pill-x) 0;
-  border-radius: 2rem;
-  background: white;
 }
 
 .choices label {
@@ -437,7 +423,7 @@ h1 span, h2 span {
   padding: 0.8rem clamp(0.9rem, 1.8vw, 1.5rem);
   font-weight: 600;
   cursor: pointer;
-  transition: color 200ms, background 200ms;
+  transition: color 300ms, background 300ms;
 }
 
 .choices input {
@@ -452,10 +438,6 @@ h1 span, h2 span {
 .choices label:has(:checked) {
   background: white;
   color: var(--mw-page-bg);
-}
-
-.choices.sliding label:has(:checked) {
-  background: none;
 }
 
 .choices label:has(:focus-visible) {
@@ -477,8 +459,8 @@ h1 span, h2 span {
   width: auto;
   border-radius: 7%;
   box-shadow: 0 0 0 1px var(--mw-border), 0 1.75rem 3rem #03071966, 0 0 7rem var(--glow);
-  /* Fade out, then hide from assistive technology. */
-  transition: opacity 260ms ease-out, translate 480ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 260ms;
+  /* Crossfade in place with the selected option, then hide from assistive technology. */
+  transition: opacity 300ms ease, visibility 0s 300ms;
 }
 
 .forecast-charts .hourly {
@@ -494,30 +476,21 @@ h1 span, h2 span {
   border-radius: 14% 14% 9.5% 9.5% / 11% 11% 7.5% 7.5%;
 }
 
-/* Unselected charts wait on the side of their option, so they move with the pill. */
 .forecast-charts .daily, .forecast-charts .details,
 .forecast:has([value="daily"]:checked, [value="details"]:checked) .hourly {
   visibility: hidden;
   opacity: 0;
-  translate: 3rem 0;
-}
-
-.forecast:has([value="daily"]:checked, [value="details"]:checked) .hourly,
-.forecast:has([value="details"]:checked) .daily {
-  translate: -3rem 0;
 }
 
 .forecast:has([value="daily"]:checked) .daily,
 .forecast:has([value="details"]:checked) .details {
   visibility: visible;
   opacity: 1;
-  translate: 0 0;
 }
 
 .forecast:has([value="hourly"]:checked) .hourly,
 .forecast:has([value="daily"]:checked) .daily,
 .forecast:has([value="details"]:checked) .details {
-  transition-duration: 380ms, 480ms, 0s;
   transition-delay: 0s;
 }
 
@@ -793,23 +766,6 @@ footer a {
     --fan-angle: -6deg;
   }
 
-  /* Scroll the side phones more slowly than the page. Name the root because .hero clips its overflow. */
-  @supports (animation-timeline: scroll(root)) and (animation-composition: add) {
-    .rain, .home-screen {
-      --depth: 3.5rem;
-      animation:
-        fan-out 1000ms 120ms cubic-bezier(0.22, 1, 0.36, 1) backwards,
-        recede linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 100svh;
-      animation-composition: replace, add;
-    }
-  }
-
-  .choices.sliding::before {
-    transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
   /* The script adds these classes, so the alert is never hidden without it. */
   .alerts.waiting img {
     opacity: 0;
@@ -824,11 +780,6 @@ footer a {
 
   @keyframes fan-out {
     from { translate: var(--fan-x) 0; rotate: var(--fan-angle); }
-  }
-
-  @keyframes recede {
-    from { translate: 0 0; }
-    to { translate: 0 var(--depth); }
   }
 
   @keyframes alert-drop {

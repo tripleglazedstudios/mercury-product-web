@@ -226,21 +226,7 @@
                 }
             });
 
-            // Slide the forecast pill to the selected option.
-            const choices = document.querySelector('.choices');
-            function movePill() {
-                const option = choices.querySelector(':checked').parentElement;
-                if (!option.offsetWidth) return;
-                const left = option.getBoundingClientRect().left - choices.getBoundingClientRect().left - choices.clientLeft;
-                choices.style.setProperty('--pill-x', `${left}px`);
-                choices.style.setProperty('--pill-width', `${option.offsetWidth}px`);
-                choices.classList.add('sliding');
-            }
-            choices.addEventListener('change', movePill);
-            window.addEventListener('pageshow', movePill);
-            if ('ResizeObserver' in window) new ResizeObserver(movePill).observe(choices);
-
-            // Drop in the rain alert once, when most of its card is above the bottom 30% of the screen.
+            // Drop in the rain alert once, when half of its card is above the bottom 20% of the screen.
             const alerts = document.querySelector('.alerts');
             const alertImage = alerts.querySelector('img');
             if ('IntersectionObserver' in window) {
@@ -250,7 +236,7 @@
                     observer.disconnect();
                     await alertImage.decode().catch(() => {});
                     alerts.classList.replace('waiting', 'arrived');
-                }, { rootMargin: '0px 0px -30%', threshold: 0.6 }).observe(alerts);
+                }, { rootMargin: '0px 0px -20%', threshold: 0.5 }).observe(alerts);
             }
         </script>
     </body>
