@@ -15,6 +15,7 @@
         <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
         <link rel="icon" href="favicon.ico">
         <link rel="preload" href="img/home/sky.webp" as="image">
+        <link rel="preload" href="img/home/iphone-18-pro.webp" as="image" fetchpriority="high">
         <link rel="stylesheet" href="site.css">
         <link rel="stylesheet" href="home.css">
     </head>
@@ -53,10 +54,10 @@
                 </a>
                 <div class="phones">
                     <div class="phone rain">
-                        <img src="img/home/vancouver.webp" alt="Light drizzle in Vancouver with a minute-by-minute rain forecast." width="840" height="1618">
+                        <img src="img/home/vancouver.webp" alt="Light drizzle in Vancouver with a minute-by-minute rain forecast." width="840" height="1618" fetchpriority="high">
                     </div>
                     <div class="phone home-screen">
-                        <img src="img/home/widgets.webp" alt="Home Screen widgets showing the Sydney forecast and a countdown to San Diego." width="800" height="1399">
+                        <img src="img/home/widgets.webp" alt="Home Screen widgets showing the Sydney forecast and a countdown to San Diego." width="800" height="1399" fetchpriority="high">
                     </div>
                     <div class="phone sunshine">
                         <img src="img/home/encinitas.webp" alt="Mercury Weather on iPhone showing a clear afternoon in Encinitas and the hourly temperature chart." width="840" height="1635" fetchpriority="high">
@@ -204,6 +205,22 @@
         </footer>
 
         <script>
+            // Show each group of phones once its frame and screenshots have all loaded.
+            const frame = new Image();
+            frame.src = 'img/home/iphone-18-pro.webp';
+            async function loaded(image) {
+                if (!image.complete) {
+                    await new Promise(resolve => {
+                        image.addEventListener('load', resolve);
+                        image.addEventListener('error', resolve);
+                    });
+                }
+                await image.decode().catch(() => {});
+            }
+            for (const group of document.querySelectorAll('.phones, .lock-screen')) {
+                Promise.all([frame, ...group.querySelectorAll('img')].map(loaded)).then(() => group.classList.add('ready'));
+            }
+
             const toggle = document.querySelector('.menu-toggle');
             const navigation = document.getElementById('navigation');
             toggle.hidden = false;

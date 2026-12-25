@@ -341,6 +341,17 @@ h1 span, h2 span {
   background: url("img/home/iphone-18-pro.webp") center top / 100% auto no-repeat;
 }
 
+/* The script marks phones as ready, so they stay visible without it. */
+@media (scripting: enabled) {
+  .phones:not(.ready), .lock-screen:not(.ready) {
+    visibility: hidden;
+  }
+
+  .phones:not(.ready), .phones:not(.ready) .phone {
+    animation: none;
+  }
+}
+
 .phones .phone {
   position: absolute;
   top: 14%;
@@ -380,7 +391,7 @@ h1 span, h2 span {
 }
 
 @keyframes rise {
-  from { translate: 0 1.75rem; }
+  from { translate: 0 1.75rem; opacity: 0; }
 }
 
 /* Forecast examples */
