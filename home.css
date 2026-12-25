@@ -524,7 +524,8 @@ h1 span, h2 span {
 article {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  /* Unlike hidden, clip lets the image animations follow the page's scrolling. */
+  overflow: clip;
   border-radius: var(--radius);
   padding: clamp(1.65rem, 3.1vw, 2.9rem);
   background: #14192d;
@@ -544,8 +545,6 @@ article img {
 }
 
 .journey article {
-  /* Unlike hidden, clip lets the image animation follow the page's scrolling. */
-  overflow: clip;
   padding-bottom: 0;
 }
 
@@ -802,7 +801,8 @@ footer a {
   }
 
   @supports (animation-timeline: view()) {
-    .journey img, .widget-stack {
+    /* Skip the radar map, which fills its card, and the rain alert, which drops in. */
+    .forecast-charts, .journey img, .tides img, .history img, .lock-screen, .widget-stack, .watch {
       animation: enter linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
