@@ -164,77 +164,17 @@ nav a:hover, footer a:hover, .reviews a:hover cite {
   padding-top: calc(env(safe-area-inset-top) + clamp(6.35rem, 12.25svh, 9.5rem));
 }
 
-/* A clear sky with separate clouds, listed in the HTML from farthest to nearest. */
-.sky {
+.hero::before {
+  /* Smooth the compressed blue sky and fade into the original clouds. */
+  --hero-sky:
+    linear-gradient(#022e7d, #043c96 12%, #0945a3 18%, rgb(18 79 177 / 80%) 24%, rgb(40 101 204 / 0%) 36%),
+    url("img/home/sky.webp");
+  content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  container-type: size;
-  background: linear-gradient(#022e7d, #043c96 12%, #0945a3 18%, #1857b8 27%, #2866cf 38%, #3a73dc 44%, #5280e5 50%, #6d8de9 56%, #8f98e7 63%, #b3a4e1 69%, #d5aece 75%, #f1b4b2 82%);
-}
-
-.sky img {
-  position: absolute;
-  max-width: none;
-}
-
-.wisps-left {
-  top: 13%;
-  left: -5%;
-  width: 46%;
-}
-
-.wisps-right {
-  top: 20%;
-  right: -5%;
-  width: 34%;
-}
-
-/* Free clouds rest at --x, then cross the whole sky. */
-.cloud {
-  left: var(--x);
-}
-
-.cloud-1 {
-  --x: 17cqw;
-  top: 47%;
-  width: 13%;
-}
-
-.cloud-2 {
-  --x: 74cqw;
-  top: 36%;
-  width: 10%;
-}
-
-.cloud-3 {
-  --x: 44cqw;
-  top: 41%;
-  width: 8%;
-}
-
-.back-left {
-  bottom: 0;
-  left: -4%;
-  width: 53%;
-}
-
-.back-right {
-  bottom: 0;
-  right: -4%;
-  width: 53%;
-}
-
-.front-left {
-  bottom: 0;
-  left: -6%;
-  width: 60%;
-}
-
-.front-right {
-  bottom: 0;
-  right: -6%;
-  width: 60%;
+  background: #0a347e center / 100% 100% no-repeat;
+  background-image: var(--hero-sky);
 }
 
 h1 {
@@ -274,7 +214,7 @@ h1 span, h2 span {
 }
 
 .hero-awards {
-  /* Cover the hero's bottom edge, where the moving sky and phones can show as a thin line. */
+  /* Cover the hero's bottom edge, where the phones can show as a thin line. */
   position: relative;
   margin-top: -2px;
   background: linear-gradient(var(--mw-page-bg), var(--mw-page-bg)) top / 100% 4px no-repeat;
@@ -838,28 +778,6 @@ footer a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Banks sway by less than they extend past the edges, so their sides never show. */
-  .sky img {
-    --move: sway var(--pace) ease-in-out infinite alternate;
-    animation: var(--move);
-  }
-
-  .wisps-left { --sway: 3cqw; --pace: 46s; }
-  .wisps-right { --sway: 3cqw; --pace: 58s; }
-  .back-left { --sway: 2.2cqw; --pace: 34s; }
-  .back-right { --sway: 2.2cqw; --pace: 41s; }
-  .front-left { --sway: 4cqw; --pace: 29s; }
-  .front-right { --sway: 4cqw; --pace: 25s; }
-
-  /* Negative delays start each cloud partway across. */
-  .sky .cloud {
-    --move: cross var(--pace) var(--start) linear infinite;
-  }
-
-  .cloud-1 { --pace: 95s; --start: -25s; }
-  .cloud-2 { --pace: 130s; --start: -99s; }
-  .cloud-3 { --pace: 160s; --start: -77s; }
-
   /* The side phones start upright behind the center one. */
   .rain, .home-screen {
     animation: fan-out 1000ms 120ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -875,19 +793,8 @@ footer a {
     --fan-angle: -6deg;
   }
 
-  /* Scroll distant layers more slowly. Name the root because .hero clips its overflow. */
+  /* Scroll the side phones more slowly than the page. Name the root because .hero clips its overflow. */
   @supports (animation-timeline: scroll(root)) and (animation-composition: add) {
-    .sky img {
-      animation: var(--move), recede linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 100svh;
-    }
-
-    .wisps-left, .wisps-right { --depth: 9rem; }
-    .cloud { --depth: 7rem; }
-    .back-left, .back-right { --depth: 5rem; }
-    .front-left, .front-right { --depth: 2rem; }
-
     .rain, .home-screen {
       --depth: 3.5rem;
       animation:
@@ -913,16 +820,6 @@ footer a {
       alert-drop 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
       alert-fade 220ms ease-out both;
     animation-timing-function: linear(0, 0.23 7%, 0.62 15%, 0.93 24%, 1.05 32%, 1.075 38%, 1.05 47%, 1.005 60%, 0.99 70%, 0.996 84%, 1), ease-out;
-  }
-
-  @keyframes sway {
-    from { transform: translateX(calc(-1 * var(--sway))); }
-    to { transform: translateX(var(--sway)); }
-  }
-
-  @keyframes cross {
-    from { transform: translateX(calc(-100% - var(--x))); }
-    to { transform: translateX(calc(100cqw - var(--x))); }
   }
 
   @keyframes fan-out {
@@ -1092,52 +989,8 @@ footer a {
     background: #062c73;
   }
 
-  .wisps-left {
-    top: 10%;
-    width: 95%;
-    left: -45%;
-  }
-
-  .wisps-right {
-    top: 14%;
-    width: 80%;
-    right: -38%;
-  }
-
-  /* Keep the free clouds below the introduction. */
-  .cloud-1 {
-    top: 47%;
-    width: 28%;
-  }
-
-  .cloud-2 {
-    top: 44%;
-    width: 20%;
-  }
-
-  .cloud-3 {
-    top: 45%;
-    width: 16%;
-  }
-
-  .back-left {
-    left: -38%;
-    width: 110%;
-  }
-
-  .back-right {
-    right: -38%;
-    width: 110%;
-  }
-
-  .front-left {
-    left: -30%;
-    width: 120%;
-  }
-
-  .front-right {
-    right: -30%;
-    width: 120%;
+  .hero::before {
+    background-image: linear-gradient(transparent 20%, rgb(8 42 112 / 30%) 45%, transparent 62%), var(--hero-sky);
   }
 
   h1 {
