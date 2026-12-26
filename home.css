@@ -1,0 +1,1146 @@
+/* Mercury Weather homepage · Malin Sundberg */
+
+:root.mw-theme-marketing {
+  --mw-font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --mw-page-bg: #080b18;
+  --mw-text: #fafaff;
+  --mw-muted: #b6bed5;
+  --content: min(88%, 70rem);
+  --gap: clamp(1rem, 2vw, 1.625rem);
+  --radius: clamp(1.5rem, 3vw, 2.25rem);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent sideways scrolling without making body a scroll container, which stops view() animations. */
+body {
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, blockquote {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1, h2, h3, .brand {
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 5.25vw, 4.75rem);
+}
+
+h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+p {
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  line-height: 1.52;
+  letter-spacing: -0.008em;
+  color: var(--mw-muted);
+  margin-top: 1.25rem;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.masthead, footer, nav, .brand, .press-link {
+  display: flex;
+  align-items: center;
+}
+
+.masthead, footer {
+  width: min(90%, 76rem);
+  margin-inline: auto;
+  justify-content: space-between;
+  font-size: 0.975rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.masthead {
+  position: absolute;
+  z-index: 1;
+  inset: env(safe-area-inset-top) 0 auto;
+  padding: 1.35rem 0;
+  color: white;
+}
+
+.brand {
+  justify-self: start;
+  white-space: nowrap;
+  font-size: 1.3rem;
+  gap: 0.6rem;
+  letter-spacing: -0.025em;
+}
+
+.brand img {
+  width: 2.45rem;
+}
+
+nav {
+  gap: clamp(1.35rem, 2.75vw, 2.75rem);
+}
+
+.press-link {
+  color: #e1edff;
+  gap: 0.3125rem;
+}
+
+.press-link svg {
+  width: 0.875rem;
+}
+
+@media (width > 50rem) {
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto 1fr;
+    column-gap: 1.75rem;
+    font-size: 0.96rem;
+  }
+
+  #navigation {
+    gap: clamp(1.25rem, 2.55vw, 2.5rem);
+  }
+
+  .press-link {
+    position: absolute;
+    right: 0;
+  }
+}
+
+nav a, footer a {
+  padding-block: 0.75rem;
+}
+
+nav a:hover, footer a:hover, .reviews a:hover cite {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.28em;
+}
+
+.menu-toggle {
+  display: none;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 2rem;
+  color: inherit;
+  transition: background 180ms;
+}
+
+.menu-toggle:hover {
+  background: rgb(255 255 255 / 22%);
+}
+
+/* Sky and iPhone previews */
+
+.hero, .download {
+  text-align: center;
+  color: white;
+  background: #0a347e center / 100% 100% no-repeat;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mw-page-bg);
+  padding-top: calc(env(safe-area-inset-top) + clamp(6.35rem, 12.25svh, 9.5rem));
+}
+
+.hero::before {
+  /* Smooth the compressed blue sky and fade into the original clouds. */
+  --hero-sky:
+    linear-gradient(#022e7d, #043c96 12%, #0945a3 18%, rgb(18 79 177 / 80%) 24%, rgb(40 101 204 / 0%) 36%),
+    url("img/home/sky.webp");
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #0a347e center / 100% 100% no-repeat;
+  background-image: var(--hero-sky);
+}
+
+h1 {
+  font-size: clamp(3.25rem, min(5.25vw, 7.95svh), 5.4rem);
+  line-height: 1.015;
+  letter-spacing: -0.03em;
+  word-spacing: 0.035em;
+  padding-inline: 0.18em;
+}
+
+h1 span {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+h1 span, h2 span {
+  color: transparent;
+  background: linear-gradient(100deg, #bdedff, #d9d2ff 50%, #ffd7ed);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero p, .download p {
+  margin: 1.1rem auto 0;
+  width: 90%;
+  font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+  color: #f5f7ff;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+.hero p {
+  margin-top: 0.9rem;
+  font-size: clamp(1.125rem, 1.45vw, 1.4rem);
+  color: #ecf4ff;
+}
+
+.hero-awards {
+  /* Cover the hero's bottom edge, where the phones can show as a thin line. */
+  position: relative;
+  margin-top: -2px;
+  background: linear-gradient(var(--mw-page-bg), var(--mw-page-bg)) top / 100% 4px no-repeat;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem min(4vw, 2.5rem);
+  padding-top: 0.9rem;
+  text-align: center;
+}
+
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.award::before, .award::after {
+  content: "";
+  width: 1.25rem;
+  height: 2rem;
+  background: url("img/home/laurel.svg") center / contain no-repeat;
+}
+
+.award::after {
+  transform: scaleX(-1);
+}
+
+.hero-awards .award {
+  min-height: 2.75rem;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  transition: transform 200ms;
+}
+
+.hero-awards .award span {
+  min-width: 6.65em;
+}
+
+.hero-awards .award::before, .hero-awards .award::after {
+  width: 1.35em;
+  height: 2.1em;
+  filter: grayscale(100%);
+  opacity: 0.7;
+}
+
+.award small {
+  display: block;
+  font-size: max(0.75rem, 0.7em);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-bottom: 0.12em;
+}
+
+.store-badge {
+  display: block;
+  width: clamp(10.25rem, 13.5vw, 12.25rem);
+  margin: clamp(1.5rem, 2.2vw, 2rem) auto 0;
+  border-radius: 0.8rem;
+  transition: transform 200ms;
+}
+
+.hero .store-badge {
+  width: clamp(10rem, 12vw, 11.4rem);
+  margin-top: 1.25rem;
+}
+
+.store-badge img {
+  width: 100%;
+}
+
+.store-badge:hover, .hero-awards .award:hover {
+  transform: translateY(-3px) scale(1.025);
+}
+
+.phones {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 69%;
+  min-width: 34rem;
+  max-width: min(57rem, 91svh - 6.25rem);
+  aspect-ratio: 1.8;
+  margin-top: clamp(1.75rem, 3.8svh, 2.6rem);
+  animation: rise 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.phone {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1350 / 2760;
+}
+
+/* The 1206 × 2622 display starts at (72, 69) in the iPhone 18 Pro bezel. */
+.phone img {
+  position: absolute;
+  top: 5.111cqw;
+  left: 5.333%;
+  width: 89.334%;
+  border-radius: 14cqw 14cqw 0 0;
+}
+
+/* Cover the previous island in the source captures before placing the bezel. */
+.phone::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 3.75cqw;
+  left: 30%;
+  width: 40%;
+  height: 16cqw;
+  background: var(--status-bar);
+  mask-image: radial-gradient(ellipse closest-side, black 81%, transparent);
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: url("img/home/iphone-18-pro.webp") center top / 100% auto no-repeat;
+}
+
+/* The script marks phones as ready, so they stay visible without it. */
+@media (scripting: enabled) {
+  .phones:not(.ready), .lock-screen:not(.ready) {
+    visibility: hidden;
+  }
+
+  .phones:not(.ready), .phones:not(.ready) .phone {
+    animation: none;
+  }
+}
+
+.phones .phone {
+  position: absolute;
+  top: 14%;
+  width: 33%;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 0.5rem 1rem rgb(11 13 52 / 38%));
+}
+
+.rain {
+  --status-bar: linear-gradient(110deg, #164e8d, #104398 50%, #0f4698);
+  left: 1.5%;
+  transform: rotate(-6deg);
+}
+
+.home-screen {
+  --status-bar:
+    linear-gradient(transparent 30%, rgb(60 133 240 / 30%)),
+    linear-gradient(90deg, #94c7cf, #85bccb 15%, #5289b3 32%, #1b5191 50%, #0c3d7b 68%, #083165);
+  right: 1.5%;
+  transform: rotate(6deg);
+}
+
+.phones .sunshine {
+  --status-bar: linear-gradient(60deg, #ffc38f, #ffd38f 55%, #ffcf81);
+  top: 0;
+  left: 31.5%;
+  width: 37%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 13.5%;
+  background: linear-gradient(transparent, var(--mw-page-bg) 99%);
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from { translate: 0 1.75rem; opacity: 0; }
+}
+
+/* Forecast examples */
+
+.section {
+  width: var(--content);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 5.75vw, 5.75rem) 0;
+  text-align: center;
+}
+
+.forecast {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 0.92fr 1fr;
+  gap: 7%;
+  text-align: left;
+}
+
+.forecast-copy p {
+  max-width: 25em;
+  text-wrap: pretty;
+}
+
+.choices {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin: 1.75rem 0 0;
+  border-radius: 2rem;
+  background: #191d30;
+  border: 1px solid var(--mw-border);
+}
+
+.choices label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  padding: 0.8rem clamp(0.9rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 300ms, background 300ms;
+}
+
+.choices input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choices label:hover {
+  background: var(--mw-chip-bg-hover);
+}
+
+.choices label:has(:checked) {
+  background: white;
+  color: var(--mw-page-bg);
+}
+
+.choices label:has(:focus-visible) {
+  outline: 2px solid var(--mw-focus);
+  outline-offset: 2px;
+}
+
+.forecast-charts {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1.1;
+}
+
+.forecast-charts img {
+  --glow: #4263ed55;
+  position: absolute;
+  max-height: 100%;
+  width: auto;
+  border-radius: 7%;
+  box-shadow: 0 0 0 1px var(--mw-border), 0 1.75rem 3rem #03071966, 0 0 7rem var(--glow);
+  /* Crossfade in place with the selected option, then hide from assistive technology. */
+  transition: opacity 300ms ease, visibility 0s 300ms;
+}
+
+.forecast-charts .hourly {
+  --glow: #2f8fe055;
+  border-radius: 8.5%;
+}
+
+.forecast-charts .details {
+  --glow: #9a35e066;
+  /* Extend the narrow top inset and follow the two panels' different corner radii. */
+  padding-top: 1.45%;
+  background: linear-gradient(90deg, #70198d, #56188d, #4f1888, #55187c, #691a7b);
+  border-radius: 14% 14% 9.5% 9.5% / 11% 11% 7.5% 7.5%;
+}
+
+.forecast-charts .daily, .forecast-charts .details,
+.forecast:has([value="daily"]:checked, [value="details"]:checked) .hourly {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.forecast:has([value="daily"]:checked) .daily,
+.forecast:has([value="details"]:checked) .details {
+  visibility: visible;
+  opacity: 1;
+}
+
+.forecast:has([value="hourly"]:checked) .hourly,
+.forecast:has([value="daily"]:checked) .daily,
+.forecast:has([value="details"]:checked) .details {
+  transition-delay: 0s;
+}
+
+@supports not selector(:has(*)) {
+  .choices { display: none; }
+}
+
+/* Travel and weather insights */
+
+.journey, .insight-grid, .quotes {
+  display: grid;
+  margin-top: clamp(2.3rem, 4.75vw, 4.2rem);
+  gap: var(--gap);
+}
+
+.journey {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  /* Unlike hidden, clip lets the image animations follow the page's scrolling. */
+  overflow: clip;
+  border-radius: var(--radius);
+  padding: clamp(1.65rem, 3.1vw, 2.9rem);
+  background: #14192d;
+}
+
+article p {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  margin: 0.85rem 0 2rem;
+  color: #d3d9ef;
+  text-wrap: pretty;
+}
+
+article img {
+  margin: auto auto 0;
+  border-radius: 1.35rem;
+  box-shadow: 0 1.5rem 3rem #05091655;
+}
+
+.journey article {
+  padding-bottom: 0;
+}
+
+.averages {
+  background: linear-gradient(160deg, #1c2545 20%, #385ab4 80%, #749ff2);
+}
+
+.trip {
+  background: linear-gradient(160deg, #272044 20%, #6750ae 80%, #c59af1);
+}
+
+.journey img {
+  width: min(90%, 22rem);
+  aspect-ratio: 0.78;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 9% 9% 0 0;
+}
+
+.insight-grid {
+  grid-template-columns: repeat(5, 1fr);
+  text-align: left;
+}
+
+.insight-grid article {
+  grid-column: span 2;
+}
+
+.insight-grid p {
+  max-width: 24em;
+}
+
+.insight-grid .radar, .insight-grid .history {
+  grid-column: span 3;
+}
+
+.radar {
+  position: relative;
+  isolation: isolate;
+  min-height: 21rem;
+  background: #101d38;
+}
+
+.radar img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 65%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+  border-radius: 0;
+  mask-image: linear-gradient(to right, transparent, black 52%);
+  z-index: -1;
+}
+
+.radar p {
+  max-width: 15em;
+}
+
+.alerts {
+  background: linear-gradient(160deg, #122b50 35%, #2369ae);
+}
+
+.alerts img {
+  border-radius: 6% / 30%;
+  margin-block: auto;
+}
+
+.tides {
+  background: linear-gradient(160deg, #13283d, #10223c);
+}
+
+.history {
+  background: linear-gradient(135deg, #27213b, #36263c);
+}
+
+.tides img, .history img {
+  width: 100%;
+  max-width: 27rem;
+  border-radius: 6% / 10%;
+}
+
+/* Widget gallery */
+
+.widgets > p {
+  max-width: 34em;
+  margin-inline: auto;
+}
+
+.gallery {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.1fr 1.1fr 0.82fr;
+  gap: var(--gap);
+  margin-top: 4rem;
+}
+
+.widget-stack, .small-widgets {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.widget-stack {
+  container-type: inline-size;
+  align-self: stretch;
+  align-content: space-between;
+}
+
+.widget-stack img {
+  width: 100%;
+  border-radius: 10cqw;
+}
+
+.small-widgets {
+  grid-template-columns: 1fr 1fr;
+  gap: 6cqw;
+}
+
+.lock-screen {
+  --status-bar: linear-gradient(110deg, #453938, #2c2422 50%, #181616);
+  aspect-ratio: 574 / 732;
+  mask-image: linear-gradient(black 53%, transparent);
+}
+
+/* This Lock Screen capture already has an outer frame. Keep just the display. */
+.lock-screen img {
+  top: -1cqw;
+  left: -1%;
+  max-width: none;
+  width: 102%;
+  clip-path: inset(5.5cqw 5.9cqw 0 round 14cqw 14cqw 0 0);
+}
+
+.watch {
+  width: 100%;
+  mix-blend-mode: lighten;
+  mask-image: radial-gradient(ellipse 55% 62%, black 80%, transparent 100%);
+}
+
+/* Reviews and download */
+
+.apple-review {
+  display: block;
+  width: min(100%, 47rem);
+  margin: 4rem auto 0;
+}
+
+.apple-review strong {
+  gap: 0.55rem;
+  font-size: 1.28rem;
+  color: #ffda98;
+  margin-bottom: 1.25rem;
+}
+
+.apple-review blockquote {
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+}
+
+.quotes {
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3.25vw, 3.5rem);
+  padding-top: 3.25rem;
+  border-top: 1px solid var(--mw-border);
+}
+
+.quotes a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #dee2f2;
+  line-height: 1.55;
+  font-size: 1.05rem;
+}
+
+cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--mw-muted);
+  margin-top: 1rem;
+}
+
+.download {
+  padding: 7rem 0 8rem;
+  background-image: linear-gradient(var(--mw-page-bg), #092a6cbc 58%, transparent), url("img/home/sky.webp");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.download > img {
+  margin: 0 auto 1.6rem;
+}
+
+.download h2 {
+  width: 90%;
+  margin: 0 auto;
+}
+
+footer {
+  padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom));
+}
+
+footer p {
+  font-size: inherit;
+  margin: 0;
+}
+
+footer a {
+  color: var(--mw-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The side phones start upright behind the center one. */
+  .rain, .home-screen {
+    animation: fan-out 1000ms 120ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .rain {
+    --fan-x: 97%;
+    --fan-angle: 6deg;
+  }
+
+  .home-screen {
+    --fan-x: -97%;
+    --fan-angle: -6deg;
+  }
+
+  /* The script adds these classes, so the alert is never hidden without it. */
+  .alerts.waiting img {
+    opacity: 0;
+  }
+
+  .alerts.arrived img {
+    animation:
+      alert-drop 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
+      alert-fade 220ms ease-out both;
+    animation-timing-function: linear(0, 0.23 7%, 0.62 15%, 0.93 24%, 1.05 32%, 1.075 38%, 1.05 47%, 1.005 60%, 0.99 70%, 0.996 84%, 1), ease-out;
+  }
+
+  @keyframes fan-out {
+    from { translate: var(--fan-x) 0; rotate: var(--fan-angle); }
+  }
+
+  @keyframes alert-drop {
+    from { translate: 0 -3.5rem; scale: 0.92; }
+  }
+
+  @keyframes alert-fade {
+    from { opacity: 0; }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Skip the radar map, which fills its card, and the rain alert, which drops in. */
+    .forecast-charts, .journey img, .tides img, .history img, .lock-screen, .widget-stack, .watch {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @keyframes enter {
+    from { translate: 0 3rem; }
+    to { translate: 0 0; }
+  }
+}
+
+@media (width > 60rem) and (max-height: 48.75rem) {
+  .hero {
+    padding-top: calc(env(safe-area-inset-top) + clamp(5.75rem, 12.85svh, 6.25rem));
+  }
+
+  .hero p {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .hero .store-badge {
+    width: 9.5rem;
+    margin-top: 1rem;
+  }
+
+  .phones {
+    margin-top: 1.55rem;
+  }
+
+  .hero-awards {
+    padding-top: 0.6rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .masthead, footer {
+    font-size: 0.9rem;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+    gap: 0.5rem;
+  }
+
+  .brand img {
+    width: 2.3rem;
+  }
+
+  nav, #navigation {
+    gap: 1.1rem;
+  }
+
+  .hero {
+    padding-top: calc(env(safe-area-inset-top) + clamp(5.5rem, 12svh, 8rem));
+  }
+
+  h1 {
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+  }
+
+  .hero p {
+    margin-top: 0.875rem;
+    font-size: 1.2rem;
+  }
+
+  .hero .store-badge {
+    width: clamp(9rem, 24svh, 10.25rem);
+    margin-top: 1.125rem;
+  }
+
+  /* Leave room for the awards under the phones on shorter screens. */
+  .phones {
+    width: 91%;
+    min-width: 0;
+    max-width: clamp(24rem, 100svh - 14rem, 42rem);
+    aspect-ratio: 1.75;
+    margin-top: clamp(1.25rem, 3.5svh, 2rem);
+  }
+
+  .hero-awards {
+    padding-top: 0.75rem;
+  }
+
+  .forecast {
+    gap: 4%;
+  }
+
+  .journey img {
+    width: 100%;
+  }
+
+  .widget-stack {
+    gap: 0.75rem;
+  }
+
+  .quotes a {
+    font-size: 0.975rem;
+  }
+}
+
+@media (max-width: 50rem) {
+  .masthead {
+    padding-block: 1.1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .menu-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    order: 1;
+  }
+
+  #navigation {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    order: 2;
+    width: 100%;
+  }
+
+  .menu-toggle:not([hidden]) + #navigation {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded="true"] + #navigation {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    padding: 0.75rem 1.5rem;
+    background: #0c1b43;
+    border: 1px solid var(--mw-border);
+    border-radius: 1.25rem;
+    box-shadow: 0 1.5rem 3rem #03082466;
+    font-size: 1.05rem;
+  }
+
+  .masthead:has(.menu-toggle[hidden]) {
+    position: relative;
+    background: #062c73;
+  }
+
+  .hero::before {
+    background-image: linear-gradient(transparent 20%, rgb(8 42 112 / 30%) 45%, transparent 62%), var(--hero-sky);
+  }
+
+  h1 {
+    width: min(95%, 10em);
+    font-size: clamp(2rem, min(10.2vw, 7.2svh), 3.75rem);
+    margin-inline: auto;
+  }
+
+  .hero p, .download p {
+    max-width: 24em;
+  }
+
+  .hero p span {
+    display: block;
+  }
+
+  .forecast, .quotes {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .forecast-copy p {
+    margin-inline: auto;
+  }
+
+  .forecast-charts {
+    width: min(100%, 29rem);
+    margin-inline: auto;
+    aspect-ratio: 1;
+  }
+
+  .choices label {
+    min-height: 2.75rem;
+  }
+
+  .insight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .insight-grid article, .insight-grid .radar, .insight-grid .history {
+    grid-column: auto;
+  }
+
+  .radar p {
+    max-width: none;
+  }
+
+  .radar img {
+    width: 100%;
+    height: 74%;
+    top: auto;
+    mask-image: linear-gradient(transparent 23%, black 56%);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 34rem;
+    margin: 2.5rem auto 0;
+  }
+
+  .lock-screen, .watch {
+    order: 1;
+    width: 88%;
+    margin: 1.25rem auto 0;
+  }
+
+  .watch {
+    width: 70%;
+  }
+
+  .apple-review {
+    margin-top: 2.5rem;
+  }
+
+  .quotes {
+    max-width: 29rem;
+    margin-inline: auto;
+    padding-top: 2rem;
+  }
+
+  .quotes a {
+    font-size: 1.05rem;
+  }
+
+  footer {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+  }
+
+  footer nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 1.35rem;
+  }
+}
+
+@media (max-width: 42rem) {
+  .hero-awards .award {
+    font-size: clamp(0.8125rem, 4vw, 1rem);
+  }
+
+  .hero-awards .macstories {
+    display: none;
+  }
+
+  .journey {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .journey article {
+    padding-inline: 7%;
+  }
+
+  .journey img {
+    width: min(98%, 21rem);
+  }
+}
+
+@media (max-width: 37.5rem) {
+  h2 {
+    font-size: clamp(1.875rem, 9.25vw, 2.5rem);
+  }
+
+  .section {
+    padding-block: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  .hero p, .download p {
+    max-width: 18em;
+    font-size: 1.1rem;
+  }
+
+  .phones {
+    width: 96%;
+    max-width: clamp(18.5rem, 100svh - 17rem, 36rem);
+    aspect-ratio: 1.55;
+  }
+
+  .phones .sunshine {
+    left: 30.5%;
+    width: 39%;
+  }
+
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .radar {
+    min-height: 19rem;
+  }
+
+  .alerts img {
+    margin-block: 0.75rem;
+  }
+
+  .widget-stack {
+    gap: 0.55rem;
+  }
+
+  .download {
+    padding: 5rem 0;
+  }
+}
+
+@media (max-width: 50rem) and (max-height: 39rem) {
+  .hero p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .hero .store-badge {
+    margin-top: 1rem;
+  }
+
+  .hero-awards {
+    padding-top: 0.5rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .choices label {
+    font-size: 0.9rem;
+    padding-inline: 0.8rem;
+  }
+
+  footer nav {
+    column-gap: 0.75rem;
+  }
+}
