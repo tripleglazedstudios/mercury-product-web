@@ -217,9 +217,13 @@
                 }
                 await image.decode().catch(() => {});
             }
-            for (const group of document.querySelectorAll('.phones, .lock-screen')) {
-                Promise.all([frame, ...group.querySelectorAll('img')].map(loaded)).then(() => group.classList.add('ready'));
+            async function showPhones(group) {
+                await Promise.all([frame, ...group.querySelectorAll('img')].map(loaded));
+                group.classList.add('ready');
             }
+            showPhones(document.querySelector('.phones'));
+            const lockScreen = document.querySelector('.lock-screen');
+            const lockScreenReady = showPhones(lockScreen);
 
             const toggle = document.querySelector('.menu-toggle');
             const navigation = document.getElementById('navigation');
@@ -243,10 +247,34 @@
                 }
             });
 
-            // Drop in the rain alert once, when half of its card is above the bottom 20% of the screen.
-            const alerts = document.querySelector('.alerts');
-            const alertImage = alerts.querySelector('img');
-            if ('IntersectionObserver' in window) {
+            if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                // Observe after decoding so fast scrolling can't use up the entrance while an image loads.
+                const previews = new IntersectionObserver((entries, observer) => {
+                    for (const { target, isIntersecting } of entries) {
+                        if (!isIntersecting) continue;
+                        observer.unobserve(target);
+                        target.classList.replace('preview-pending', 'preview-entered');
+                    }
+                });
+                async function observePreview(preview, ready) {
+                    preview.classList.add('preview-pending');
+                    await ready;
+                    previews.observe(preview);
+                }
+                observePreview(lockScreen, lockScreenReady);
+                const charts = document.querySelector('.forecast-charts');
+                const selected = document.querySelector('.choices input:checked');
+                observePreview(charts, loaded(charts.querySelector('.' + selected.value)));
+                for (const image of document.querySelectorAll('.journey img, .tides img, .history img, .watch')) {
+                    observePreview(image, loaded(image));
+                }
+                for (const stack of document.querySelectorAll('.widget-stack')) {
+                    observePreview(stack, Promise.all([...stack.querySelectorAll('img')].map(loaded)));
+                }
+
+                // Drop in the rain alert once, when half of its card is above the bottom 20% of the screen.
+                const alerts = document.querySelector('.alerts');
+                const alertImage = alerts.querySelector('img');
                 alerts.classList.add('waiting');
                 new IntersectionObserver(async (entries, observer) => {
                     if (!entries.some(entry => entry.isIntersecting)) return;
