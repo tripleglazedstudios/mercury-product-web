@@ -151,9 +151,9 @@ nav a:hover, footer a:hover, .reviews a:hover cite {
 /* Sky and iPhone previews */
 
 .hero, .download {
+  --sky: url("img/home/sky.webp");
   text-align: center;
   color: white;
-  background: #0a347e center / 100% 100% no-repeat;
 }
 
 .hero {
@@ -165,16 +165,15 @@ nav a:hover, footer a:hover, .reviews a:hover cite {
 }
 
 .hero::before {
-  /* Smooth the compressed blue sky and fade into the original clouds. */
-  --hero-sky:
-    linear-gradient(#022e7d, #043c96 12%, #0945a3 18%, rgb(18 79 177 / 80%) 24%, rgb(40 101 204 / 0%) 36%),
-    url("img/home/sky.webp");
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   background: #0a347e center / 100% 100% no-repeat;
-  background-image: var(--hero-sky);
+  /* Smooth the compressed blue sky and fade into the original clouds. */
+  background-image:
+    linear-gradient(#022e7d, #043c96 12%, #0945a3 18%, rgb(18 79 177 / 80%) 24%, rgb(40 101 204 / 0%) 36%),
+    var(--sky);
 }
 
 h1 {
@@ -732,9 +731,11 @@ cite {
 
 .download {
   padding: 7rem 0 8rem;
-  background-image: linear-gradient(var(--mw-page-bg), #092a6cbc 58%, transparent), url("img/home/sky.webp");
+  background-color: #022e7d;
+  background-image: linear-gradient(var(--mw-page-bg), #092a6cbc 58%, transparent), var(--sky);
   background-size: cover;
   background-position: center bottom;
+  background-repeat: no-repeat;
 }
 
 .download > img {
@@ -837,6 +838,10 @@ footer a {
     font-size: 0.9rem;
   }
 
+  .download {
+    background-size: cover, 100% auto;
+  }
+
   .brand {
     font-size: 1.15rem;
     gap: 0.5rem;
@@ -901,6 +906,8 @@ footer a {
 
 @media (max-width: 50rem) {
   .masthead {
+    width: auto;
+    margin-inline: max(5%, env(safe-area-inset-left)) max(5%, env(safe-area-inset-right));
     padding-block: 1.1rem;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -944,13 +951,24 @@ footer a {
     background: #062c73;
   }
 
+  /* Keep the whole cloud bank at its natural proportions behind the phones. */
+  .hero {
+    background: linear-gradient(#022e7d, #1252b4 47%, #646fb6 74%, #242143);
+  }
+
   .hero::before {
-    background-image: linear-gradient(transparent 20%, rgb(8 42 112 / 30%) 45%, transparent 62%), var(--hero-sky);
+    inset: 56% 0 auto;
+    translate: 0 -50%;
+    aspect-ratio: 1586 / 992;
+    background: var(--sky) center / 100% auto no-repeat;
+    mask-image: linear-gradient(transparent, black 44%, black 76%, transparent);
   }
 
   h1 {
+    /* Leave room for the status area on either side of a folded display. */
+    --side-inset: max(env(safe-area-inset-left), env(safe-area-inset-right));
     width: min(95%, 10em);
-    font-size: clamp(2rem, min(10.2vw, 7.2svh), 3.75rem);
+    font-size: clamp(2rem, min(10.2vw, 7.2svh, (100vw - 2 * var(--side-inset)) / 9), 3.75rem);
     margin-inline: auto;
   }
 
@@ -1082,7 +1100,7 @@ footer a {
 
   .phones {
     width: 96%;
-    max-width: clamp(18.5rem, 100svh - 17rem, 36rem);
+    max-width: clamp(15rem, 100svh - 17rem, 36rem);
     aspect-ratio: 1.55;
   }
 
@@ -1124,6 +1142,24 @@ footer a {
 
   .hero-awards {
     padding-top: 0.5rem;
+  }
+}
+
+@media (max-width: 37.5rem) and (max-height: 35rem) {
+  .masthead {
+    padding-block: 0.75rem;
+  }
+
+  .hero {
+    padding-top: calc(env(safe-area-inset-top) + 4.5rem);
+  }
+
+  .hero p, .hero .store-badge {
+    margin-top: 0.625rem;
+  }
+
+  .phones {
+    margin-top: 1rem;
   }
 }
 
